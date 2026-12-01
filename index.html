@@ -365,7 +365,7 @@
   function writeFail() {}
   function note(t) { $("roleNote").hidden = !t; $("roleNote").textContent = t || ""; }
   function loadStatic() {
-    fetch("data/members.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch("members.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
       state.members = Array.isArray(d.members) ? d.members : []; render();
     }).catch(function () { render(); });
   }
@@ -421,7 +421,7 @@
 
 
   /* ---------- music: random order, autostart, next/prev ---------- */
-  var TRACKS = [{"t": "COMPANY", "f": "music/t1.mp3"}, {"t": "DISS-ปีศาจอุดร (DISS TRACK)", "f": "music/t2.mp3"}, {"t": "Dakshood - Cuban Ft. Fat Nick, 4BANG, Kid Milli, CashTrippy", "f": "music/t3.mp3"}, {"t": "FATBOII MQT - ยิ่งง้อ ยิ่งงอน", "f": "music/t4.mp3"}, {"t": "H19 - ชั่วฟ้านิรันด์", "f": "music/t5.mp3"}, {"t": "P6ICK - COMPANY FT.1ST", "f": "music/t6.mp3"}, {"t": "P6ICK - TURN OFF THE LIGHT", "f": "music/t7.mp3"}, {"t": "Vampboyz - Pretti", "f": "music/t8.mp3"}, {"t": "เสือ ยังต้า", "f": "music/t9.mp3"}];
+  var TRACKS = [{"t": "COMPANY", "f": "t1.mp3"}, {"t": "DISS-ปีศาจอุดร (DISS TRACK)", "f": "t2.mp3"}, {"t": "Dakshood - Cuban Ft. Fat Nick, 4BANG, Kid Milli, CashTrippy", "f": "t3.mp3"}, {"t": "FATBOII MQT - ยิ่งง้อ ยิ่งงอน", "f": "t4.mp3"}, {"t": "H19 - ชั่วฟ้านิรันด์", "f": "t5.mp3"}, {"t": "P6ICK - COMPANY FT.1ST", "f": "t6.mp3"}, {"t": "P6ICK - TURN OFF THE LIGHT", "f": "t7.mp3"}, {"t": "Vampboyz - Pretti", "f": "t8.mp3"}, {"t": "เสือ ยังต้า", "f": "t9.mp3"}];
   var order = TRACKS.slice().sort(function () { return Math.random() - 0.5; });
   var idx = 0, errs = 0, userPaused = false, seeking = false;
   var audio = new Audio(); audio.preload = "auto"; audio.volume = 0.7;
